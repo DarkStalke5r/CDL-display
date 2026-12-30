@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDL Lab — мониторинг</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">CDL</span>
+      <div>
+        <h1>Lab Monitor</h1>
+        <p class="sub">Только просмотр · запуск процессов — через ботов</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="stat-pills" id="statPills">
+        <span class="pill"><em id="nRunning">—</em> running</span>
+        <span class="pill"><em id="nTotal">—</em> total</span>
+        <span class="pill muted" id="uptimePill">uptime —</span>
+      </div>
+      <label class="inline auto">
+        <input type="checkbox" id="autoRefresh" checked />
+        авто
+      </label>
+      <button type="button" id="btnRefresh" class="ghost">Обновить</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel list-panel">
+      <div class="toolbar">
+        <strong>Задания</strong>
+        <span class="hint muted">клик — вывод</span>
+        <div class="spacer"></div>
+        <select id="filter" aria-label="Фильтр">
+          <option value="all">все</option>
+          <option value="running">running</option>
+          <option value="exited">exited</option>
+        </select>
+      </div>
+      <ul id="jobList" class="job-list" aria-label="Список заданий"></ul>
+      <p id="listEmpty" class="empty muted">Нет заданий или API недоступен</p>
+    </section>
+
+    <section class="panel out-panel">
+      <div class="toolbar">
+        <strong id="viewTitle">Вывод</strong>
+        <span id="viewMeta" class="status muted"></span>
+        <div class="spacer"></div>
+        <label class="inline">
+          tail
+          <input id="tailN" type="number" min="0" step="50" value="200" title="0 = весь накопленный лог; иначе последние N строк при полной перезагрузке" />
+        </label>
+        <label class="inline auto">
+          <input type="checkbox" id="follow" checked />
+          follow
+        </label>
+        <button type="button" id="btnClearView" class="ghost">Очистить экран</button>
+      </div>
+      <pre id="output" class="output" aria-live="polite"></pre>
+      <div class="view-hint muted" id="viewHint">Выбери задание слева, чтобы смотреть stdout/stderr (игры, боты, длинные скрипты).</div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>API: <code id="apiBaseLabel"></code></span>
+    <span>· read-only: <code>/v1/public/stats</code>, <code>/v1/public/jobs/:id</code></span>
+    <span id="connState" class="conn">·</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
