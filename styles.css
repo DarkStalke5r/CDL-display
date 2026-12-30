@@ -309,3 +309,104 @@ html, body {
   .btn { padding: 6px 12px; } /* bigger tap targets */
   .out-tools label { margin-bottom: 2px; }
 }
+
+
+/* Responsive layout: landscape, tablets and compact screens */
+html {
+  width: 100%;
+  min-width: 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { min-width: 0; }
+.wrap {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  padding: clamp(4px, 1.2vw, 12px);
+}
+.shell {
+  table-layout: fixed;
+  width: 100%;
+}
+.shell td { min-width: 0; }
+.banner, .nav, .foot { overflow-wrap: anywhere; }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+}
+.nav .sep { display: none; }
+.main-row .col-list { width: 34%; }
+.main-row .col-out { width: 66%; }
+.out-tools { min-width: 0; }
+.out-tools > * { min-width: 0; }
+.output {
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+#viewTitle, #viewMeta, #apiBaseLabel {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.job-list li { min-width: 0; overflow-wrap: anywhere; }
+
+/* At compact landscape widths, give output the full row instead of squeezing both panels. */
+@media (max-width: 760px) {
+  .main-row { display: block; }
+  .main-row .col-list,
+  .main-row .col-out {
+    display: block;
+    width: 100% !important;
+  }
+  .main-row .col-list {
+    border-right: 0;
+    border-bottom: 3px solid #000080;
+  }
+  .job-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    max-height: 30vh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px;
+  }
+  .job-list li {
+    flex: 0 0 clamp(170px, 34vw, 260px);
+    max-width: 78vw;
+    margin: 0;
+  }
+  .output {
+    min-height: 120px;
+    max-height: 42vh;
+    font-size: clamp(.68rem, 1.8vw, .8rem);
+  }
+  .out-tools { gap: 7px 10px; }
+}
+
+/* Very short landscape viewports: keep the log area usable without oversized panels. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .banner-inner { padding: 4px 6px 6px; }
+  .banner-inner h1 { margin: 2px 0; font-size: clamp(1rem, 3.2vw, 1.4rem); }
+  .mq { font-size: .68rem; margin-bottom: 2px; }
+  .tagline { font-size: .65rem; }
+  .job-list { max-height: 24vh; }
+  .output { max-height: 38vh; min-height: 90px; }
+  .nav { padding: 5px 7px; font-size: .78rem; }
+  .panel-h { padding: 3px 7px; }
+}
+
+@media (max-width: 420px) {
+  .wrap { padding: 2px; }
+  .banner-inner h1 { font-size: 1rem; letter-spacing: .025em; }
+  .tagline { font-size: .65rem; }
+  .nav { font-size: .76rem; gap: 5px 7px; }
+  .btn { padding: 5px 8px; }
+  .out-tools { font-size: .72rem; }
+  .job-list li { flex-basis: 78vw; }
+  .foot { font-size: .65rem; overflow-wrap: anywhere; }
+}
