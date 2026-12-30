@@ -212,3 +212,11 @@ button.ghost:hover { color: var(--text); border-color: #3a4558; }
 .foot code { color: #a8b4c8; }
 .conn.ok { color: var(--ok); }
 .conn.err { color: var(--danger); }
+
+.job-list .http-link {
+  grid-column: 2;
+  font-size: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.job-list .http-link:hover { text-decoration: underline; }

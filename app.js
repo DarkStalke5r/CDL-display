@@ -75,14 +75,35 @@
       badge.textContent = j.status || '?';
       const id = document.createElement('div');
       id.className = 'id';
-      id.textContent = j.job_id;
+      id.textContent = j.name ? `${j.name}` : j.job_id;
+      if (j.name) {
+        id.title = j.job_id;
+        const sub = document.createElement('div');
+        sub.className = 'meta';
+        sub.style.gridColumn = '2';
+        sub.textContent = j.job_id;
+        // append after meta below — store for later
+        li._jobIdSub = sub;
+      }
       const meta = document.createElement('div');
       meta.className = 'meta';
       const bits = [j.lang || '?', j.started_at ? j.started_at.replace('T', ' ').slice(0, 19) : ''];
       if (j.exit_code != null) bits.push('exit ' + j.exit_code);
       if (j.log_lines != null) bits.push(j.log_lines + ' lines');
+      if (j.user_port) bits.push('port ' + j.user_port);
       meta.textContent = bits.filter(Boolean).join(' · ');
       li.append(badge, id, meta);
+      if (li._jobIdSub) li.appendChild(li._jobIdSub);
+      if (j.http_path && j.status === 'running') {
+        const a = document.createElement('a');
+        a.className = 'http-link';
+        a.href = cfg.apiBase + j.http_path;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'открыть HTTP';
+        a.addEventListener('click', (ev) => ev.stopPropagation());
+        li.appendChild(a);
+      }
       li.addEventListener('click', () => selectJob(j.job_id));
       el.jobList.appendChild(li);
     }
@@ -138,7 +159,8 @@
   function selectJob(id) {
     selectedId = id;
     logCursor = 0;
-    el.viewTitle.textContent = id;
+    const j = jobsCache.find((x) => x.job_id === id);
+    el.viewTitle.textContent = (j && j.name) ? j.name : id;
     el.viewMeta.textContent = 'загрузка…';
     el.viewMeta.className = 'status run';
     renderList();
